@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Confirmed{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto bg-white p-8 rounded-lg shadow-lg text-center">
+    <h1 class="text-3xl font-bold text-green-600 mb-4">Order Confirmed! 🎉</h1>
+    <p class="text-lg text-gray-700 mb-2">Thank you, {{ user.username }}, for your order.</p>
+    <p class="text-gray-600">An email confirmation has been sent to **{{ user.email }}**.</p>
+    
+    <div class="mt-8 text-left border-t pt-4">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-2">Order Details</h2>
+        <ul class="text-gray-700">
+            <li class="flex justify-between items-center py-2 border-b">
+                <span class="font-medium">Order ID:</span>
+                <span>{{ order.id }}</span>
+            </li>
+            <li class="flex justify-between items-center py-2 border-b">
+                <span class="font-medium">Product:</span>
+                <span>{{ order.product.name }}</span>
+            </li>
+            <li class="flex justify-between items-center py-2 border-b">
+                <span class="font-medium">Quantity:</span>
+                <span>{{ order.quantity }}</span>
+            </li>
+            <li class="flex justify-between items-center py-2">
+                <span class="font-medium">Total Amount:</span>
+                <span class="text-blue-600 text-xl font-bold">₹{{ order.total_amount }}</span>
+            </li>
+        </ul>
+    </div>
+    
+    <a href="{% url 'index' %}" class="mt-8 inline-block bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700">Back to Shopping</a>
+</div>
+{% endblock %}

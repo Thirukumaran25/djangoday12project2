@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}E-Commerce{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+    <nav class="bg-white shadow p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="{% url 'index' %}" class="text-2xl font-bold text-blue-600">My Shop</a>
+            <div class="space-x-4">
+                <a href="{% url 'contact' %}" class="text-gray-600 hover:text-gray-900">Contact Us</a>
+                {% if user.is_authenticated %}
+                <span class="text-gray-700">Hello, {{ user.username }}</span>
+                <form action="{% url 'logout' %}" method="post" class="inline">
+                    {% csrf_token %}
+                    <button type="submit" class="text-gray-600 hover:text-gray-900 focus:outline-none">Logout</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}" class="text-gray-600 hover:text-gray-900">Login</a>
+                <a href="{% url 'signup' %}" class="text-gray-600 hover:text-gray-900">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <div class="container mx-auto mt-8 p-4">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

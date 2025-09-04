@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Shop Home{% endblock %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-lg">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Our Products</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for product in products %}
+        <div class="bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
+            <h2 class="text-xl font-semibold text-gray-900">{{ product.name }}</h2>
+            <p class="text-gray-600 mt-2">{{ product.description }}</p>
+            <p class="text-2xl font-bold text-blue-600 mt-4">₹{{ product.price }}</p>
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'place_order' %}" class="mt-4">
+                {% csrf_token %}
+                <input type="hidden" name="product" value="{{ product.id }}">
+                <div class="flex items-center space-x-2">
+                    <input type="number" name="quantity" value="1" min="1" class="w-20 px-2 py-1 border rounded-md">
+                    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Add to Cart</button>
+                </div>
+            </form>
+            {% else %}
+            <p class="text-sm text-gray-500 mt-4">Login to purchase.</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
